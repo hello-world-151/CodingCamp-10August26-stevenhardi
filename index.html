@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme');
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Storage availability warning -->
+    <div id="storage-warning" class="storage-warning hidden">
+      Data will not be saved in this session (storage unavailable).
+    </div>
+
+    <!-- Header with greeting widget -->
+    <header class="header">
+      <div class="greeting-widget">
+        <div class="time-date">
+          <div class="time" id="greeting-time">--:--</div>
+          <div class="date" id="greeting-date">Loading...</div>
+        </div>
+        <div class="greeting-text">
+          <h1 id="greeting-message">Hello</h1>
+        </div>
+        <form class="username-form" id="username-form">
+          <input 
+            type="text" 
+            id="username-input" 
+            placeholder="Enter your name..." 
+            maxlength="50"
+            aria-label="Enter your name"
+          >
+          <button type="submit" aria-label="Save name">Save</button>
+          <span class="validation-message" id="username-message"></span>
+        </form>
+      </div>
+
+      <!-- Theme toggle -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon" id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <!-- Focus Timer Widget -->
+      <section class="widget focus-timer-widget">
+        <h2>Focus Timer</h2>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start" class="btn btn-primary" aria-label="Start timer">Start</button>
+          <button id="timer-stop" class="btn btn-secondary" disabled aria-label="Stop timer">Stop</button>
+          <button id="timer-reset" class="btn btn-secondary" aria-label="Reset timer">Reset</button>
+        </div>
+        <div class="timer-duration-controls">
+          <button id="timer-decrement" class="btn btn-small" aria-label="Decrease duration by 5 minutes">- 5 min</button>
+          <span class="duration-display" id="duration-display">25:00</span>
+          <button id="timer-increment" class="btn btn-small" aria-label="Increase duration by 5 minutes">+ 5 min</button>
+        </div>
+        <div class="validation-message" id="timer-message"></div>
+      </section>
+
+      <!-- Task List Widget -->
+      <section class="widget task-list-widget">
+        <h2>Tasks</h2>
+        <form class="task-form" id="task-form">
+          <input 
+            type="text" 
+            id="task-input" 
+            placeholder="Add a new task..." 
+            maxlength="255"
+            aria-label="Add a new task"
+          >
+          <button type="submit" aria-label="Add task">Add</button>
+        </form>
+        <span class="validation-message" id="task-message"></span>
+
+        <div class="task-list-controls">
+          <button id="sort-control" class="btn btn-small" aria-label="Cycle through sort options">
+            Sort: <span id="sort-indicator">Default</span>
+          </button>
+        </div>
+
+        <div class="task-list" id="task-list" role="list">
+          <!-- Tasks rendered here -->
+        </div>
+      </section>
+
+      <!-- Quick Links Widget -->
+      <section class="widget quick-links-widget">
+        <h2>Quick Links</h2>
+        <button id="quick-links-add" class="btn btn-primary" aria-label="Add a new quick link">+ Add Link</button>
+
+        <form class="quick-links-form hidden" id="quick-links-form">
+          <div class="form-group">
+            <label for="link-label">Label:</label>
+            <input 
+              type="text" 
+              id="link-label" 
+              placeholder="e.g., Gmail" 
+              maxlength="50"
+              aria-label="Link label"
+            >
+            <span class="validation-message" id="link-label-message"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="link-url">URL:</label>
+            <input 
+              type="text" 
+              id="link-url" 
+              placeholder="https://example.com" 
+              maxlength="2048"
+              aria-label="Link URL"
+            >
+            <span class="validation-message" id="link-url-message"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" aria-label="Add link">Add</button>
+            <button type="button" id="quick-links-cancel" class="btn btn-secondary" aria-label="Cancel adding link">Cancel</button>
+          </div>
+        </form>
+
+        <div class="quick-links-list" id="quick-links-list" role="list">
+          <!-- Links rendered here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
